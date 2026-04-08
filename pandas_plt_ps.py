@@ -1,5 +1,6 @@
 import kagglehub
 import pandas as pd
+import matplotlib.pyplot as plt
 
 #kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026", output_dir="datasets", force_download=True)
 df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
@@ -8,6 +9,14 @@ df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
 #wealthy_also_cry = df[(df["mh_system_score"]<5)&(df["gdp_per_capita_usd"]>40000)]
 
 #print(wealthy_also_cry)
-df["lack_of_care_mln"] = df["population_millions"]*df["treatment_gap_pct"]/100
-print(df)
-
+#df["lack_of_care_mln"] = df["population_millions"]*df["treatment_gap_pct"]/100
+#print(df)
+top_5=df.nlargest(5,"depression_pct")
+print(top_5)
+plt.figure(figsize = (8, 4))
+plt.plot(top_5["country"], top_5["depression_pct"])
+plt.plot(top_5["country"], top_5["anxiety_pct"])
+plt.title("Anxiety vs Depression (%)")
+plt.xlabel("Countries")
+plt.ylabel("%")
+plt.show()
