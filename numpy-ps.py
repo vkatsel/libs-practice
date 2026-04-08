@@ -16,9 +16,15 @@ comments = np.array([150, 400, 50, 600])
 rpm = np.array([1.5, 2.0, 0.8, 2.5])
 production_cost = np.array([10, 30, 5, 50])
 
+total_interactions = likes + comments
+
+engagement_rate = total_interactions/views*100
+#print(np.round(engagement_rate,2))
+
 # TODO:
-
-
+income = views*rpm/1000-production_cost
+print(np.round(income,2))
+print(np.argwhere(income == np.max(income)))
 
 # Live Coding 2
 cpu_load = np.array([
