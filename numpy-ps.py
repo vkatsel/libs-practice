@@ -10,7 +10,9 @@ comments = np.array([150, 400, 50, 600])
 
 # TODO:
 
-
+total_interactions = likes + comments
+engagement_rate = (total_interactions / views) * 100
+print(f"THe engagement rate was: {np.round(engagement_rate), 1}")
 
 # Guided Practice 1
 rpm = np.array([1.5, 2.0, 0.8, 2.5])
@@ -18,6 +20,10 @@ production_cost = np.array([10, 30, 5, 50])
 
 # TODO:
 
+views = np.array([15000, 32000, 8500, 45000])
+revenue = rpm*views/1000 - production_cost
+print(f"clean profit for each video is {np.round(revenue, 2)}")
+print(f"the most profitable video: {np.argwhere(revenue == np.max(revenue))}")
 
 
 # Live Coding 2
@@ -29,8 +35,13 @@ cpu_load = np.array([
 
 # TODO:
 
-
-
+mean_load = np.mean(cpu_load, axis=1)
+print(mean_load)
+absolute_max = np.max(cpu_load, axis=1)
+print("Absolute max", absolute_max)
+critical_load =cpu_load[cpu_load > 90]
+print("Critical load", critical_load)
+print("Number of accidents", critical_load.size)
 
 
 # Guided Practice 2
@@ -43,14 +54,22 @@ pings = np.array([
 
 # TODO:
 
+minimal_load =  np.min(pings, axis=1)
+average_ping = np.mean(pings)
+overdrive_times = pings[pings > 200].size
+problem_percentage = pings[pings > 200].size/pings.size * 100
+print("Мінімальна затримка: ", minimal_load)
+print("Середнє навантаження: ", average_ping)
+print("Кілкість випадків, коли час перевищував 200 мс: ", overdrive_times)
+print("Відсоток проблемних випадків: ", problem_percentage)
 
 
 
 
-# Live Coding 3
-kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
-                                  output_dir="datasets", force_download=True)
-df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
-print(df.head())
-
-# TODO:
+# # Live Coding 3
+# kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
+#                                   output_dir="datasets", force_download=True)
+# df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
+# # print(df.head())
+#
+# # TODO:
