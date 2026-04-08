@@ -71,7 +71,9 @@ print(ping_g200_percent, "% slow servers")
 # Live Coding 3
 #kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
 #                                  output_dir="datasets", force_download=True)
-# df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
+df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
 # print(df.head())
 
 # TODO:
+df["risk_category"] = np.where(df["treatment_gap_pct"] > 60, "High risk", 'Standard')
+print(df)
