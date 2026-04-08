@@ -9,14 +9,23 @@ likes = np.array([1200, 3000, 800, 4100])
 comments = np.array([150, 400, 50, 600])
 
 # TODO:
-
+# total_interactions = likes + comments
+# engagement_rate = (total_interactions / views) * 100
+# print(f"The engagement rate was: {engagement_rate}")
+#
+# indices= np.argwhere(engagement_rate == 9)
+# print(indices)
 
 
 # Guided Practice 1
 rpm = np.array([1.5, 2.0, 0.8, 2.5])
 production_cost = np.array([10, 30, 5, 50])
 
-# TODO:
+# # TODO:
+# income = views*rpm/1000-production_cost
+# print("Income: ", np.round(income,2))
+# print("The most profitable video", np.argwhere(income == np.max(income)))
+# print("The progit: ", np.max(income))
 
 
 
@@ -29,8 +38,13 @@ cpu_load = np.array([
 
 # TODO:
 
-
-
+# mean_load = np.mean(cpu_load, axis=1)
+# print("Mean Load", mean_load)
+# absolute_max_per_server = np.max(cpu_load, axis=1)
+# print("Absolute max", absolute_max_per_server)
+# critical_loads = cpu_load[cpu_load > 90]
+# print("Critical loads: ", critical_loads)
+# print("Count of accidents", critical_loads.size)
 
 
 # Guided Practice 2
@@ -43,14 +57,23 @@ pings = np.array([
 
 # TODO:
 
-
+# min_delay = np.min(pings, axis=1)
+# print(min_delay)
+# print(np.mean(pings))
+# big_delay = pings[pings>200]
+# print(big_delay)
+# print(big_delay.size)
+# print(big_delay.size/pings.size*100)
 
 
 
 # Live Coding 3
-kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
-                                  output_dir="datasets", force_download=True)
+# kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
+#                                   output_dir="datasets", force_download=True)
 df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
-print(df.head())
+# print(df.head())
 
 # TODO:
+
+df["risk_category"] = np.where(df["treatment_gap_pct"] > 60, "High risk", 'Standard')
+print(df)
