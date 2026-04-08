@@ -14,7 +14,7 @@ df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
 
 # df["millions*rate"] = df["suicide_rate_per100k"] * df["population_millions"]
 # print(df[["country","millions*rate"]])
-gdp_geq_40k=df[(df["gdp_per_capita_usd"]>5000) & (df["mh_system_score"]<5)]
+gdp_geq_40k=df[(df["gdp_per_capita_usd"]>40000) & (df["mh_system_score"]<5)]
 print(gdp_geq_40k)
 gdp_geq_40k_low_help = gdp_geq_40k[(gdp_geq_40k["mh_system_score"]<5)]
 gdp_geq_40k_low_help["lack_of_care_mln"]=gdp_geq_40k_low_help["population_millions"]*gdp_geq_40k_low_help["treatment_gap_pct"]/100
