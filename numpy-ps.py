@@ -52,13 +52,13 @@ pings = np.array([
 ])
 
 # # TODO:
- min_delay=np.min(pings,axis=1)
- print(min_delay)
- print(np.mean(min_delay))
- big_delay=pings[pings>200]
- print(big_delay)
- print(big_delay.size)
-print(big_delay.size/pings.size*100)
+min_delay=np.min(pings,axis=1)
+print(min_delay)
+print(np.mean(min_delay))
+big_delay=pings[pings>200]
+print(big_delay)
+print(big_delay.size)
+(big_delay.size/pings.size*100)
 
 
 # # Live Coding 3
