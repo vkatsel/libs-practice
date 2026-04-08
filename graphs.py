@@ -4,7 +4,7 @@ days = ['Пн', 'Вв', 'Ср', 'Чт', 'Пт']
 coffee_sales = [45, 50, 42, 60, 85]
 
 plt.figure(figsize=(8, 4)) # figsize=(ширина, висота) в дюймах
-plt.plot(days, coffee_sales, color='blue', marker='o', linestyle='--')
+plt.plot(days, coffee_sales, color='red', marker='s', linestyle=':')
 plt.title("Тренд продажів кави")
 plt.xlabel("Дні тижня")
 plt.ylabel("Кількість чашок")
