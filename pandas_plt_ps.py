@@ -1,5 +1,8 @@
+from re import Pattern
+
 import kagglehub
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026", output_dir="datasets", force_download=True)
 df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
@@ -24,3 +27,12 @@ df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
 # gdp_geq_40k_low_help["lack_of_care_mln"] = (gdp_geq_40k_low_help["population_millions"]*
 #                                             gdp_geq_40k_low_help["treatment_gap_pct"]/100)
 # print(gdp_geq_40k_low_help[["country", "mh_system_score", "gpd_per_capita_usd", "lack_of_care_mln"]])
+#
+# plt.figure(figsize=(8, 4))
+# plt.title("Mental Health vs Social Media")
+# plt.xlabel("Hours spent on social media")
+# plt.ylabel("Mental crisis score")
+# plt.scatter(df["social_media_hours_daily"], df["youth_mh_crisis_score"],
+#             s=100, color="red", alpha=0.5)
+# plt.grid(True, linestyle="--")
+# plt.show()
