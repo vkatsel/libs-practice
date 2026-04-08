@@ -29,14 +29,24 @@ df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
 # gdp_and_mh["lack_of_care_mln"] = gdp_and_mh["population_millions"] * (gdp_and_mh["treatment_gap_pct"] / 100)
 # print(gdp_and_mh[["country", "lack_of_care_mln"]])
 
-top_5 = df.nlargest(5, "depression_pct")
+# top_5 = df.nlargest(5, "depression_pct")
+# plt.figure(figsize=(8, 4))
+# plt.title("Anxiety vs Depression (%)")
+# plt.xlabel("Countries")
+# plt.ylabel("Percents of people")
+# plt.plot(top_5["country"], top_5["depression_pct"],
+#          marker = "o", label="depression", linewidth=2)
+# plt.plot(top_5["country"], top_5["anxiety_pct"],
+#          marker = "s", label="anxiety")
+# plt.legend()
+# plt.show()
+
 plt.figure(figsize=(8, 4))
-plt.title("Anxiety vs Depression (%)")
-plt.xlabel("Countries")
-plt.ylabel("Percents of people")
-plt.plot(top_5["country"], top_5["depression_pct"],
-         marker = "o", label="depression", linewidth=2)
-plt.plot(top_5["country"], top_5["anxiety_pct"],
-         marker = "s", label="anxiety")
-plt.legend()
+plt.title("Mental Health vs Social Media")
+plt.xlabel("Hours spent on social media")
+plt.ylabel("Mental crisis score")
+plt.scatter(df["social_media_hours_daily"],
+            df["youth_mh_crisis_score"],
+            color="red", s=50, alpha=0.5)
+plt.grid(True, linestyle="--")
 plt.show()
