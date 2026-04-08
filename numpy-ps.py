@@ -35,13 +35,23 @@ cpu_load = np.array([
 
 mean_load = np.mean(cpu_load, axis=1)
 critical_loads = cpu_load[cpu_load>90]
-print("Середнє навантаження: ", mean_load)
-print("Максимальне навантаження ", np.max(cpu_load))
-print("Критичне навантаження: ", critical_loads)
-print("Кількість: ", critical_loads.size)
+# print("Середнє навантаження: ", mean_load)
+# print("Максимальне навантаження ", np.max(cpu_load))
+# print("Критичне навантаження: ", critical_loads)
+# print("Кількість: ", critical_loads.size)
 # TODO:
+pings = np.array([[45, 50, 55, 40, 48],
+                [120, 115, 210, 130, 180],
+                [300, 250, 310, 280, 290],
+                [15, 20, 18, 22, 25]])
 
-
+min_delay = np.min(pings, axis=1)
+print(min_delay)
+print(np.mean(pings))
+big_delay = pings[pings>200]
+print(big_delay)
+print(big_delay.size)
+print(big_delay.size/pings.size*100)
 
 
 
