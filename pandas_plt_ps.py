@@ -13,6 +13,11 @@ depression = df[["depression_pct", "country"]]
 # europe_depression_geq_5 = europe_depression[europe_depression["depression_pct"] >= 5]
 # print(europe_depression_geq_5[["country", "depression_pct"]])
 
+# #нова колонка
+# df["suicide_losses_mil"] = df["suicide_rate_per100k"] * 10 * df["population_millions"]
+# print(df[["country", "suicide_losses_mil"]])
+
+
 
 
 
