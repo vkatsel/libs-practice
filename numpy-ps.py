@@ -62,6 +62,7 @@ print("max ping", max_ping)
 mean_ping_g200 = pings[pings > 200].mean()
 print("mean ping > 200 - ", mean_ping_g200, ". Their count - ", pings[pings > 200].size)
 ping_g200_percent = pings[pings > 200].size / pings.size * 100
+print(ping_g200_percent, "% slow servers")
 
 
 
