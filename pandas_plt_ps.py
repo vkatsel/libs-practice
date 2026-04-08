@@ -22,6 +22,8 @@ plt.figure(figsize = (8, 4))
 #plt.legend()
 #plt.show()
 
-plt.scatter(df["social_media_hours_daily"], df["youth_mh_crisis_score"])
-
+plt.scatter(df["social_media_hours_daily"], df["youth_mh_crisis_score"], marker="o")
+plt.title("Use of social media vs Mental state")
+plt.xlabel("Use of social media")
+plt.ylabel("Mental state")
 plt.show()
