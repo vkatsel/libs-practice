@@ -15,9 +15,14 @@ comments = np.array([150, 400, 50, 600])
 # Guided Practice 1
 rpm = np.array([1.5, 2.0, 0.8, 2.5])
 production_cost = np.array([10, 30, 5, 50])
-
-# TODO:
-
+#
+# # TODO:
+# tot = likes + comments
+# engagement_rate=(tot/views)*100
+# print(f"The engagement rate was: {np.round(engagement_rate)}")
+#
+# indices=np.argwhere(engagement_rate==9)
+# print(indices)
 
 
 # Live Coding 2
@@ -28,8 +33,26 @@ cpu_load = np.array([
 ])
 
 # TODO:
+mean_load = np.mean(cpu_load, axis=1)
+print("Mean load", mean_load)
+absolute_max_per_server=np.max(cpu_load, axis=1)
+print("Absolute max", absolute_max_per_server)
+critical_loads=cpu_load[cpu_load>90]
+print("Critical loads", critical_loads)
+print("Count of accidents", critical_loads.size)
 
 
+
+# #pr1
+# views = np.array([15000, 32000, 8500, 45000])
+# rpm = np.array([1.5, 2.0, 0.8, 2.5])
+# production_cost = np.array([10, 30, 5, 50])
+#
+# total=(views/1000)*rpm-production_cost
+# print(np.round(total,2))
+#
+# indices1=np.argwhere(total==np.max(total))
+# print(indices1)
 
 
 
@@ -43,14 +66,20 @@ pings = np.array([
 
 # TODO:
 
+min_prings=np.min(pings, axis=1)
+print("Min pings", min_prings)
+print(np.mean(pings))
+stops=np.pings[pings>=200]
+print(stops)
+print(stops.size)
+print(stops.sise/pings.size*100)
 
 
 
-
-# Live Coding 3
-kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
-                                  output_dir="datasets", force_download=True)
-df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
-print(df.head())
+# # Live Coding 3
+# kagglehub.dataset_download("alitaqishah/global-mental-health-crisis-index-2026",
+#                                   output_dir="datasets", force_download=True)
+# df = pd.read_csv("datasets/Global_Mental_Health_Crisis_Index_2026.csv")
+# print(df.head())
 
 # TODO:
