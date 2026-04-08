@@ -17,7 +17,11 @@ depression = df[["depression_pct", "country"]]
 # df["suicide_losses_mil"] = df["suicide_rate_per100k"] * 10 * df["population_millions"]
 # print(df[["country", "suicide_losses_mil"]])
 
-
+gdp_geq_40k = df[df["gdp_per_capita_usd"] >= 1000]
+gdp_geq_40k_low_help = gdp_geq_40k[gdp_geq_40k["mh_system_score"] < 5]
+gdp_geq_40k_low_help["lack_of_care_help_mil"] = (gdp_geq_40k_low_help["population_millions"] *
+                                             gdp_geq_40k_low_help["treatment_gap_pct"] / 100)
+print(gdp_geq_40k_low_help[["country", "lack_of_care_help_mil", "gdp_per_capita_usd"]])
 
 
 
