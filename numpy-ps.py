@@ -9,13 +9,23 @@ likes = np.array([1200, 3000, 800, 4100])
 comments = np.array([150, 400, 50, 600])
 
 # TODO:
-
-
-
+total_interactions = likes + comments
+engagement_rate = (total_interactions/views)*100
+print(f"the engagement rate was: {np.round(engagement_rate, 0)}")
 # Guided Practice 1
 rpm = np.array([1.5, 2.0, 0.8, 2.5])
 production_cost = np.array([10, 30, 5, 50])
 
+clear_income = (views/1000)*rpm - production_cost
+a = np.max(clear_income)
+index = np.argwhere(clear_income == a)
+print(f"Список прибутків для кожного відео: {clear_income}\n"
+      f"Номер найприбутковішого відео -> {index} та його прибуток -> {a}$")
+# list = clear_income.tolist() #перевести numpy список в звичайний python список
+# new_list = []
+# for i in range(len(list)):
+#     new_list.append(round(list[i], 1))
+# print(new_list)
 # TODO:
 
 
